@@ -20,4 +20,11 @@ void Init(Local<Object> exports) {
 
 }  // namespace
 
-NODE_MODULE(nslog, Init)
+static void nslog_chevron_register(
+    v8::Local<v8::Object> exports,
+    v8::Local<v8::Value> module,
+    v8::Local<v8::Context> context,
+    void* priv) {
+  Init(exports);
+}
+NODE_MODULE_CONTEXT_AWARE(nslog, nslog_chevron_register)
